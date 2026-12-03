@@ -1062,7 +1062,7 @@
     <div id="fpBody"></div>
   </div>
 </div>
-  <div class="foot"><a href="#" id="howLink">How to use</a> · <a href="#" id="bugLink">Report a bug</a> · Shortcuts: <kbd>Alt</kbd>+<kbd>1</kbd> to <kbd>7</kbd> switch section, <kbd>/</kbd> jump to search.<br>Data: <a href="https://api.star-citizen.wiki" target="_blank" rel="noopener noreferrer">Star Citizen Wiki API</a> and <a href="https://uexcorp.space" target="_blank" rel="noopener noreferrer">UEX</a>. MGS Dynamics. Fan-made, not affiliated with or endorsed by CIG.</div>
+  <div class="foot"><a href="#" id="howLink">How to use</a> · <a href="#" id="bugLink">Report a bug</a> · Shortcuts: <kbd>Alt</kbd>+<kbd>1</kbd> to <kbd>7</kbd> switch section, <kbd>/</kbd> jump to search.<br>Data: <a href="https://api.star-citizen.wiki" target="_blank" rel="noopener noreferrer">Star Citizen Wiki API</a> and <a href="https://uexcorp.space" target="_blank" rel="noopener noreferrer">UEX</a>. Spawn links: <a href="https://loot-verse.com" target="_blank" rel="noopener noreferrer">Loot Verse</a>. MGS Dynamics. Fan-made, not affiliated with or endorsed by CIG.</div>
 </div>
 <div id="toasts" aria-live="polite" role="status"></div>
 
@@ -2533,7 +2533,7 @@ async function computeExactItems(cat, patchCode, progress){
         BYU[it.u] = it;
         var k = nameKey(it.n) + "|" + it.c + "|" + it.s;
         if (seen[k]) return; seen[k] = 1;
-        INDEX.push({ n: it.n, l: nameKey(it.n), c: it.c, s: it.s, g: it.g || "", z: it.z || 0, u: it.u });
+        INDEX.push({ n: it.n, l: nameKey(it.n), c: it.c, s: it.s, g: it.g || "", z: it.z || 0, u: it.u, k: it.k || "" });
       });
       catalogue.items.forEach(function(it){ if (it.c === "Armor" && it.g){ var wl = nameKey(it.n); if (!WEIGHTBY[wl]) WEIGHTBY[wl] = it.g; } });
       catalogue.items.forEach(function(it){ if (it.z){ HAS_SIZES = true; var l = nameKey(it.n); if (!SIZEBY[l]) SIZEBY[l] = { z: it.z, g: it.g || "", c: it.cl || "" }; } });
@@ -3393,6 +3393,7 @@ async function computeExactItems(cat, patchCode, progress){
     var t = fcard(fqName);
     t.body.appendChild(h("div", { class: "meta", style: "display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px" },
       h("span", { class: "badge", text: e ? describe(e) : "Not in the item database" })));
+    if (e && /^[a-z0-9_.\-]{2,120}$/.test(e.k || "")) t.body.appendChild(h("a", { class: "linkbtn", href: "https://loot-verse.com/#item-" + e.k, target: "_blank", rel: "noopener noreferrer", text: "Open in Loot Verse (spawns and shops)", title: "Loot Verse shows where this item spawns in the game world. Fan site, may be out of date after a patch." }));
     t.body.appendChild(h("a", { class: "linkbtn", href: "https://finder.cstone.space/", target: "_blank", rel: "noopener noreferrer", text: "Open Cstone Item Finder" }));
     t.body.appendChild(h("a", { class: "linkbtn", href: "https://sc-craft.tools/", target: "_blank", rel: "noopener noreferrer", text: "Open SC Craft Tools" }));
     if (bp){
