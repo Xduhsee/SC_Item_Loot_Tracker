@@ -3393,7 +3393,8 @@ async function computeExactItems(cat, patchCode, progress){
     var t = fcard(fqName);
     t.body.appendChild(h("div", { class: "meta", style: "display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px" },
       h("span", { class: "badge", text: e ? describe(e) : "Not in the item database" })));
-    if (e && /^[a-z0-9_.\-]{2,120}$/.test(e.k || "")) t.body.appendChild(h("a", { class: "linkbtn", href: "https://loot-verse.com/#item-" + e.k, target: "_blank", rel: "noopener noreferrer", text: "Open in Loot Verse (spawns and shops)", title: "Loot Verse shows where this item spawns in the game world. Fan site, may be out of date after a patch." }));
+    var hasLv = !!(e && /^[a-z0-9_.\-]{2,120}$/.test(e.k || ""));
+    if (hasLv) t.body.appendChild(h("a", { class: "linkbtn", href: "https://loot-verse.com/#item-" + e.k, target: "_blank", rel: "noopener noreferrer", text: "Open in Loot Verse (spawns and shops)", title: "Loot Verse shows where this item spawns in the game world. Fan site, may be out of date after a patch." }));
     t.body.appendChild(h("a", { class: "linkbtn", href: "https://finder.cstone.space/", target: "_blank", rel: "noopener noreferrer", text: "Open Cstone Item Finder" }));
     t.body.appendChild(h("a", { class: "linkbtn", href: "https://sc-craft.tools/", target: "_blank", rel: "noopener noreferrer", text: "Open SC Craft Tools" }));
     if (bp){
@@ -3455,7 +3456,11 @@ async function computeExactItems(cat, patchCode, progress){
       });
       s3.body.appendChild(h("div", { class: "dim", style: "margin-top:8px", text: "Only what you logged yourself." }));
     } else {
-      s3.body.appendChild(h("div", { class: "dim", text: "Not logged yet. No public source lists drop locations." }));
+      s3.body.appendChild(h("div", { class: "dim", text: hasLv ? "Not logged yet." : "Not logged yet. No public source lists drop locations." }));
+    }
+    if (hasLv){
+      s3.body.appendChild(h("div", { class: "dim", style: "margin-top:8px", text: "Where it spawns in the world (loose, racks, crates, NPC and mission drops, with chances) is on Loot Verse. It opens in your browser and comes from game files, so it can be out of date after a patch." }));
+      s3.body.appendChild(h("a", { class: "linkbtn", href: "https://loot-verse.com/#item-" + e.k, target: "_blank", rel: "noopener noreferrer", text: "Where to look: Open in Loot Verse" }));
     }
     put("loot", s3.el);
       var s4 = fcard("Scraps into");

@@ -139,6 +139,10 @@ Press Update once (about a minute, ~60 MB) to fill autocomplete and blueprints.
 
 - **No automatic downloads.** The app never downloads anything until you press the green **Update item database** button. That button now does everything: items and blueprints, UEX prices, mining data and mission data. Each also keeps its own Refresh button.
 
+## v1.21.2
+- Find > Finder, "Loot locations" card: it now has a "Where to look: Open in Loot Verse" link for any item with a game class name, with a short note on what the site shows. Your own log still appears above it.
+- The old line saying no public source lists drop locations only shows for items Loot Verse can't be linked.
+
 ## v1.21.1
 - Item Finder and the Find window: an "Open in Loot Verse" button opens that item on loot-verse.com, which shows where it spawns in the game world (loose items, racks, crates, NPC and mission drops, with chances) and the UEX shop list.
 - The button appears for items that have a game class name in the database, so run Update Database if you don't see it. It is only a link. Nothing from Loot Verse is copied into the app, because the site has no public data feed and its terms don't say copying is allowed.
